@@ -21,6 +21,7 @@ export const navLinks: NavLink[] = [
   { label: "Training", href: "/training/" },
   { label: "Careers", href: "/careers/" },
   { label: "Blog", href: "/blog/" },
+  { label: "SCL Support", href: "/sclsupport/" },
   { label: "Contact", href: "/contact/" },
 ];
 

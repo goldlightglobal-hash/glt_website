@@ -59,7 +59,7 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                    "px-2 py-2 text-sm font-medium rounded-md transition-colors xl:px-3",
                     isActive
                       ? "text-gold"
                       : "text-muted hover:text-foreground"
