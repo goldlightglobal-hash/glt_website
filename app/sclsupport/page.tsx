@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -22,6 +23,11 @@ export default async function SclSupportPage() {
   return (
     <>
       <PageHeader title={appTitle} description={description} className="pb-12 md:pb-14" />
+      <div className="mx-auto mb-5 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Link href="/sclsupport/guide" className="inline-flex rounded-md border border-border px-4 py-2 text-sm font-medium text-gold hover:border-gold">
+          User guide
+        </Link>
+      </div>
       {approved ? (
         <DieCalculator key="approved-planner" />
       ) : (

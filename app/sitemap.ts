@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers/",
     "/blog/",
     "/sclsupport/",
+    "/sclsupport/guide/",
     "/contact/",
   ];
 
