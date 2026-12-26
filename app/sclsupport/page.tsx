@@ -49,7 +49,7 @@ export default async function SclSupportPage() {
           <section id="gltchip-demo" className="mx-auto max-w-5xl scroll-mt-24 px-4 pb-16 sm:px-6" aria-labelledby="gltchip-demo-title">
             <h2 id="gltchip-demo-title" className="mb-3 font-heading text-2xl font-semibold">GLTchip Designer demo</h2>
             <video className="w-full rounded-xl border border-border bg-black" controls playsInline preload="metadata" aria-labelledby="gltchip-demo-title">
-              <source src="/training/gltchip-designer-demo.webm" type="video/webm" />
+              <source src="/training/gltchip-designer-demo.mp4" type="video/mp4" />
             </video>
           </section>
         </>
