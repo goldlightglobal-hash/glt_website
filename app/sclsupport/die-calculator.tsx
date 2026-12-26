@@ -8,7 +8,7 @@ import { DieDiagram } from "./die-diagram";
 import { ExportPreview } from "./export-preview";
 import { SdcEditor } from "./sdc-editor";
 import { PinEditor } from "./pin-editor";
-import { controlSignals, isClock, powerRails, type PinPlan } from "./pin-signals";
+import { controlSignals, isClock, planPins, powerRails, type PinPlan } from "./pin-signals";
 import { getDieLayout } from "./die-layout";
 import { makeGenusTcl } from "./genus-export";
 import { makeInnovusTcl } from "./innovus-export";
@@ -81,14 +81,24 @@ function PinSummary({ plan }: { plan: PinPlan }) {
   );
 }
 
-export function DieCalculator() {
+export function DieCalculator({ preview = false }: { preview?: boolean }) {
   const [hasImportedDraft, setHasImportedDraft] = useState(false);
   const [editorVersion, setEditorVersion] = useState(0);
   const [dieSize, setDieSize] = useState(2000);
-  const [pinCount, setPinCount] = useState(defaultPinCount);
-  const [plans, setPlans] = useState<Partial<Record<string, PinPlan>>>({});
+  const [pinCount, setPinCount] = useState(preview ? 32 : defaultPinCount);
+  const [plans, setPlans] = useState<Partial<Record<string, PinPlan>>>(() => {
+    if (!preview) return {};
+    const sample = planPins(getDieLayout(2000, 2000, 32).sides, [
+      { name: "clk", direction: "input", width: 1, control: true },
+      { name: "rst", direction: "input", width: 1, control: true },
+      { name: "en", direction: "input", width: 1, control: true },
+      { name: "din", direction: "input", width: 8, firstBit: 0 },
+      { name: "dout", direction: "output", width: 8, firstBit: 0 },
+    ]);
+    return "error" in sample ? {} : { "2000-32": sample };
+  });
   const [tab, setTab] = useState<RightTab>("diagram");
-  const [topModuleInput, setTopModuleInput] = useState("scl180");
+  const [topModuleInput, setTopModuleInput] = useState(preview ? "example" : "scl180");
   const coreModule = topModuleInput.trim().replace(/_chip$/, "");
   const topModule = coreModule + "_chip";
   const validTopModule = /^[A-Za-z_][A-Za-z0-9_]*$/.test(coreModule) &&
@@ -158,6 +168,24 @@ export function DieCalculator() {
     >
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Card className="space-y-6 p-5 sm:p-6">
+          {layout.fits && (
+            <PinEditor
+              key={editorVersion}
+              declarationOpen={!preview}
+              sides={layout.sides}
+              plan={plan}
+              onChange={(next) => {
+                savePlan(next);
+                setHasImportedDraft(false);
+              }}
+              onImportModule={(moduleName) => {
+                setTopModuleInput(moduleName);
+                setHasImportedDraft(true);
+              }}
+              packageKey={packageKey}
+              onSelectPackage={selectSuggestedPackage}
+            />
+          )}
           <div className="grid grid-cols-[minmax(9.25rem,1fr)_minmax(0,1fr)] gap-3 sm:grid-cols-[minmax(9.25rem,1.15fr)_6.25rem_minmax(0,1fr)]">
             <label className="text-sm font-medium">
               Die size (µm)
@@ -233,24 +261,6 @@ export function DieCalculator() {
               </p>
             )}
           </div>
-
-          {layout.fits && (
-            <PinEditor
-              key={editorVersion}
-              sides={layout.sides}
-              plan={plan}
-              onChange={(next) => {
-                savePlan(next);
-                setHasImportedDraft(false);
-              }}
-              onImportModule={(moduleName) => {
-                setTopModuleInput(moduleName);
-                setHasImportedDraft(true);
-              }}
-              packageKey={packageKey}
-              onSelectPackage={selectSuggestedPackage}
-            />
-          )}
         </Card>
 
         <Card className="min-w-0 p-5 sm:p-6">

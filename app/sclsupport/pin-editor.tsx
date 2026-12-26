@@ -46,12 +46,14 @@ export function PinEditor({
   sides,
   plan,
   onChange,
+  declarationOpen,
   onImportModule,
   packageKey,
   onSelectPackage,
 }: {
   sides: Side[];
   plan?: PinPlan;
+  declarationOpen: boolean;
   onChange: (plan: PinPlan) => void;
   onImportModule: (moduleName: string) => void;
   packageKey: string;
@@ -211,9 +213,9 @@ export function PinEditor({
   }
 
   return (
-    <form className="min-w-0 space-y-4 border-t border-border pt-5" onSubmit={submit}>
+    <form className="min-w-0 space-y-4" onSubmit={submit}>
       <h3 className="font-heading text-xl font-semibold">I/O signals</h3>
-      <details className="rounded-md border border-border p-3">
+      <details open={declarationOpen} className="rounded-md border border-border p-3">
         <summary className="cursor-pointer text-sm font-medium">Paste module declaration</summary>
         <label htmlFor="verilog-declaration" className="mt-3 block text-sm">Verilog declaration</label>
           <div className="relative mt-2 rounded-lg bg-slate-950">
