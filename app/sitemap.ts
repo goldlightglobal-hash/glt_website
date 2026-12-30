@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/training/",
     "/careers/",
     "/blog/",
+    "/sclsupport/",
+    "/sclsupport/guide/",
     "/contact/",
   ];
 
