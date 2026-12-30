@@ -16,6 +16,7 @@ export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
   { label: "Services", href: "/services/" },
+  { label: "PCB Support", href: "/pcb-support/" },
   { label: "Research", href: "/research/" },
   { label: "Portfolio", href: "/portfolio/" },
   { label: "Training", href: "/training/" },
@@ -64,7 +65,7 @@ export const services: Service[] = [
   {
     title: "PCB Design",
     description:
-      "Multi-layer PCB layout, signal integrity analysis, and manufacturing-ready design files.",
+      "PCB design and fabrication support, including affordable single-sided prototypes for student projects and R&D.",
     icon: "Layers",
     slug: "pcb",
   },
@@ -312,8 +313,9 @@ export const serviceDetails: ServiceDetail[] = [
     title: "PCB Design",
     slug: "pcb",
     description:
-      "Professional PCB design services from schematic capture to manufacturing-ready Gerber files. We handle multi-layer boards, high-speed digital, RF/microwave, and power electronics with comprehensive SI/PI analysis.",
+      "PCB design and fabrication support from schematic capture to manufacturing-ready Gerber files, including single-sided prototypes for student projects and R&D at minimal cost.",
     benefits: [
+      "Single-sided PCB prototyping at minimal cost for students and R&D",
       "Multi-layer PCB layout (up to 16 layers)",
       "High-speed signal integrity analysis",
       "RF and microwave PCB design",

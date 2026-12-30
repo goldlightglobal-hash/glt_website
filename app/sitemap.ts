@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about/",
     "/services/",
+    "/pcb-support/",
     "/research/",
     "/portfolio/",
     "/training/",

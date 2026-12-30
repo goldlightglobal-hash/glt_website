@@ -48,7 +48,7 @@ export function Navbar() {
       >
         <Logo />
 
-        <ul className="hidden lg:flex items-center gap-1" role="list">
+        <ul className="hidden xl:flex items-center gap-1" role="list">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -73,7 +73,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <Button asChild variant="default" size="sm">
             <Link href="/contact/">Contact Us</Link>
           </Button>
@@ -81,7 +81,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="lg:hidden p-2 rounded-md text-foreground hover:bg-white/5 transition-colors"
+          className="xl:hidden p-2 rounded-md text-foreground hover:bg-white/5 transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -94,7 +94,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden glass border-t border-border mt-3"
+          className="xl:hidden glass border-t border-border mt-3"
           role="dialog"
           aria-label="Mobile navigation menu"
         >
