@@ -463,7 +463,7 @@ export const jobOpenings: JobOpening[] = [
       "Support the company's overall branding and business development activities.",
     ],
     qualifications: [
-      "Any Degree / BBA / MBA / B.Com / B.Tech or equivalent.",
+      "BBA / MBA",
       "Good communication and interpersonal skills.",
       "Basic knowledge of digital marketing and social media platforms.",
       "Proficiency in MS Office, Google Sheets, and email communication.",
@@ -495,6 +495,8 @@ export const featuredInternshipProgram = {
   department: "Research & Development",
   location: "Bangalore, India",
   type: "Internship",
+  trainingAndInternship: "Training + Internship",
+  programCost: "₹15,000 for 2 Months",
   introduction: [
     "GoldLighT Technologies Pvt. Ltd. is offering internship opportunities for engineering students interested in Open AI IC Design, ASIC Design and AI Hardware.",
     "Selected students will work on the development of small AI-focused integrated circuits using open-source semiconductor design tools and technologies. The program provides hands-on exposure to the complete IC development journey, from AI/ML algorithm concepts to RTL implementation and ASIC realization.",
@@ -537,8 +539,8 @@ export const featuredInternshipProgram = {
   preferredKnowledge:
     "Digital Electronics, Verilog HDL, VLSI fundamentals, Computer Architecture, FPGA, Python or basic AI/ML concepts.",
   internshipNature: [
-    "This is an unpaid, project-oriented R&D internship for students who are genuinely interested in AI hardware, IC design and semiconductor technology.",
-    "The primary benefit is practical experience, technical mentorship and participation in an AI IC development project.",
+    "This is a 2-month Training + Internship program for students who are genuinely interested in AI hardware, IC design and semiconductor technology.",
+    "The program combines practical training, technical mentorship and participation in an AI IC development project.",
     "Students will be expected to work consistently on assigned technical tasks and contribute to the overall project deliverables.",
   ],
   idealCandidate:

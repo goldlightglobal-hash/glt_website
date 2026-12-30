@@ -170,6 +170,15 @@ export default function CareersPage() {
               </div>
 
               <div className="px-6 py-8 sm:px-8 space-y-10">
+                <div className="rounded-xl border-2 border-gold/40 bg-gold/10 px-6 py-7 text-center">
+                  <p className="font-heading text-2xl sm:text-3xl font-bold text-foreground">
+                    {featuredInternshipProgram.trainingAndInternship}
+                  </p>
+                  <p className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-gold">
+                    {featuredInternshipProgram.programCost}
+                  </p>
+                </div>
+
                 <div className="space-y-4 text-muted leading-relaxed">
                   {featuredInternshipProgram.introduction.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
